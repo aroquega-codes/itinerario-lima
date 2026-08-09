@@ -1,6 +1,7 @@
 import type { Dia } from '../data/types'
 import { EventoCard } from './EventoCard'
 import { HERO_COLOR } from '../data/heroColors'
+import { eventoPrincipal } from '../lib/categorias'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 
@@ -29,7 +30,7 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
   })
   const imageScale = useTransform(entranceProgress, [0, 0.7, 1], [1.05, 1.05, 1])
 
-  const eventoPrincipal = dia.eventos.find((e) => e.imagen) ?? dia.eventos[0]
+  const principal = eventoPrincipal(dia.eventos)
   const fecha = fmtFecha.format(new Date(`${dia.fecha}T12:00:00`))
   const colorDominante = HERO_COLOR[dia.id] ?? '#2a1e42'
 
@@ -51,8 +52,8 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
         <motion.div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: eventoPrincipal?.imagen
-              ? `linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.75) 100%), url(${eventoPrincipal.imagen})`
+            backgroundImage: principal?.imagen
+              ? `linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.75) 100%), url(${principal.imagen})`
               : 'linear-gradient(160deg, #2a1e42 0%, #16171d 100%)',
             scale: imageScale,
           }}

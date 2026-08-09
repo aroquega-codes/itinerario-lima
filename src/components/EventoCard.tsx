@@ -1,38 +1,6 @@
-import type { LucideIcon } from 'lucide-react'
-import {
-  Landmark,
-  Drama,
-  UtensilsCrossed,
-  Trees,
-  Car,
-  Coffee,
-  ShoppingBag,
-  Pyramid,
-  MapPin,
-} from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import type { Evento } from '../data/types'
-
-const categoriaIcono: Record<Evento['categoria'], LucideIcon> = {
-  museo: Landmark,
-  espectaculo: Drama,
-  gastronomia: UtensilsCrossed,
-  naturaleza: Trees,
-  traslado: Car,
-  libre: Coffee,
-  compras: ShoppingBag,
-  arqueologia: Pyramid,
-}
-
-const categoriaLabel: Record<Evento['categoria'], string> = {
-  museo: 'Museo',
-  espectaculo: 'Espectáculo',
-  gastronomia: 'Gastronomía',
-  naturaleza: 'Naturaleza',
-  traslado: 'Traslado',
-  libre: 'Libre',
-  compras: 'Compras',
-  arqueologia: 'Arqueología',
-}
+import { categoriaIcono, categoriaLabel } from '../lib/categorias'
 
 const estadoLabel: Record<Evento['estado'], string> = {
   confirmado: 'Confirmado',
