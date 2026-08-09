@@ -27,16 +27,15 @@ export const itinerario: Dia[] = [
   {
     id: 'd1',
     fecha: '2026-08-12',
-    nombre: 'Bienvenida en la Costa Verde',
-    resumen: 'Llegada por la tarde (vuelo sale al mediodía), descanso y primer atardecer en Miraflores.',
+    nombre: 'Lima nos recibe con el mar',
+    resumen: 'Aterrizamos y dejamos que el primer atardecer en Miraflores nos dé la bienvenida.',
     eventos: [
       {
         id: 'e-d1-1',
-        nombre: 'Malecón de Miraflores al atardecer',
+        nombre: 'Atardecer en el Malecón de Miraflores',
         horaInicio: '16:30',
         horaConfirmada: false,
-        descripcion:
-          'Paseo por el Parque del Amor, el Parque María Reiche y la Costa Verde mientras cae el sol. Solo caminata, sin actividades acuáticas.',
+        descripcion: 'Caminata por el Parque del Amor y la Costa Verde al caer el sol.',
         lugar: { nombre: 'Parque del Amor, Miraflores', mapsUrl: 'https://maps.google.com/?q=Parque+del+Amor+Miraflores+Lima' },
         imagen: HERO.d1,
         categoria: 'libre',
@@ -60,16 +59,16 @@ export const itinerario: Dia[] = [
   {
     id: 'd2',
     fecha: '2026-08-13',
-    nombre: 'Centro Histórico y sabores de Lima',
-    resumen: 'Plaza Mayor, catacumbas de San Francisco, museo de la comida peruana y almuerzo — sin cruces de horario.',
+    nombre: 'Lima colonial, cucharada a cucharada',
+    resumen: 'Plazas, catacumbas y los sabores que cuentan la historia de esta ciudad.',
     eventos: [
       {
         id: 'e-d2-1',
-        nombre: 'Plaza Mayor, Catedral y cambio de guardia',
+        nombre: 'Plaza Mayor y cambio de guardia',
         horaInicio: '10:30',
         horaFin: '11:45',
         horaConfirmada: false,
-        descripcion: 'Plaza Mayor de Lima, Catedral, Palacio de Gobierno — cambio de guardia hacia las 11:45 am.',
+        descripcion: 'Catedral, Palacio de Gobierno y el cambio de guardia hacia las 11:45am.',
         lugar: { nombre: 'Plaza Mayor de Lima', mapsUrl: 'https://maps.google.com/?q=Plaza+Mayor+de+Lima' },
         imagen: HERO.d2,
         categoria: 'arqueologia',
@@ -92,8 +91,7 @@ export const itinerario: Dia[] = [
         nombre: 'Casa de la Gastronomía Peruana',
         horaInicio: '13:15',
         horaConfirmada: false,
-        descripcion:
-          'Museo pequeño y rápido sobre la historia de la comida peruana, a una cuadra de la Plaza Mayor. Se visita antes del almuerzo para abrir el apetito. Martes a domingo 9am-5pm.',
+        descripcion: 'Museo rápido sobre la historia de la comida peruana, a una cuadra de la Plaza Mayor.',
         lugar: { nombre: 'Jr. Conde de Superunda 170, Cercado de Lima', mapsUrl: 'https://maps.google.com/?q=Casa+de+la+Gastronomia+Peruana+Lima' },
         categoria: 'museo',
         estado: 'confirmado',
@@ -104,8 +102,7 @@ export const itinerario: Dia[] = [
         nombre: 'Almuerzo en Casa Tambo',
         horaInicio: '14:15',
         horaConfirmada: false,
-        descripcion:
-          'Almuerzo criollo en Casa Tambo, cerca del centro histórico. Movido de 13:00 a 14:15 para no cruzarse con el Convento de San Francisco.',
+        descripcion: 'Almuerzo criollo cerca del centro histórico, en Casa Tambo.',
         lugar: { nombre: 'Casa Tambo' },
         categoria: 'gastronomia',
         estado: 'confirmado',
@@ -116,7 +113,7 @@ export const itinerario: Dia[] = [
         nombre: 'Parque de la Muralla',
         horaInicio: '15:30',
         horaConfirmada: false,
-        descripcion: 'Paseo junto a los restos de la muralla colonial de Lima, a orillas del río Rímac. Cierre tranquilo de la tarde en el centro.',
+        descripcion: 'Paseo junto a la muralla colonial, a orillas del río Rímac.',
         lugar: { nombre: 'Parque de la Muralla', mapsUrl: 'https://maps.google.com/?q=Parque+de+la+Muralla+Lima' },
         categoria: 'libre',
         estado: 'confirmado',
@@ -127,15 +124,15 @@ export const itinerario: Dia[] = [
   {
     id: 'd3',
     fecha: '2026-08-14',
-    nombre: 'Noche de Museos y Jarana Criolla',
-    resumen: 'Los dos grandes museos de Pueblo Libre y una noche de peña criolla en Barranco.',
+    nombre: 'De las huacas a la jarana',
+    resumen: 'Un día entre tesoros milenarios que termina bailando al ritmo criollo.',
     eventos: [
       {
         id: 'e-d3-1',
-        nombre: 'Museo Nacional de Arqueología, Antropología e Historia (MNAAHP)',
+        nombre: 'Museo Nacional de Arqueología (MNAAHP)',
         horaInicio: '09:30',
         horaConfirmada: false,
-        descripcion: 'El museo más antiguo y grande del país, con más de 100,000 piezas. Primero este, antes que el Larco.',
+        descripcion: 'El museo más antiguo y grande del país, con más de 100,000 piezas.',
         lugar: { nombre: 'Plaza Bolívar, Pueblo Libre', mapsUrl: 'https://maps.google.com/?q=MNAAHP+Pueblo+Libre+Lima' },
         imagen: HERO.d3,
         referencias: [{ titulo: 'Sitio oficial MNAAHP', url: 'https://mnaahp.cultura.pe/' }],
@@ -148,7 +145,7 @@ export const itinerario: Dia[] = [
         nombre: 'Museo Larco',
         horaInicio: '12:30',
         horaConfirmada: false,
-        descripcion: 'A pocas cuadras del MNAAHP. Cierra con el atardecer en su famoso café-jardín, el Café del Museo Larco.',
+        descripcion: 'A pocas cuadras del MNAAHP, con su famoso café-jardín al atardecer.',
         lugar: { nombre: 'Museo Larco, Pueblo Libre', mapsUrl: 'https://maps.google.com/?q=Museo+Larco+Lima' },
         referencias: [{ titulo: 'Entradas Museo Larco', url: 'https://www.museolarco.org/tickets/' }],
         categoria: 'museo',
@@ -163,8 +160,7 @@ export const itinerario: Dia[] = [
         nombre: 'Peña criolla en Barranco',
         horaInicio: '21:00',
         horaConfirmada: false,
-        descripcion:
-          'Jarana en vivo con cena incluida. Opciones: Don Porfirio (Jr. Manuel Segura 115), La Oficina (Jr. Enrique Barrón 441), Del Carajo (Ca. Catalino Miranda 158).',
+        descripcion: 'Jarana criolla en vivo con cena incluida, en Don Porfirio.',
         lugar: { nombre: 'Don Porfirio, Barranco', mapsUrl: 'https://maps.google.com/?q=Peña+Don+Porfirio+Barranco' },
         referencias: [{ titulo: 'Peña Don Porfirio (Instagram)', url: 'https://www.instagram.com/donporfirio.oficial/' }],
         categoria: 'espectaculo',
@@ -179,8 +175,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd4',
     fecha: '2026-08-15',
-    nombre: 'Barranco Bohemio y Circo de Timoteo',
-    resumen: 'Arte colonial, ciencia interactiva gratuita y la gran función de circo de la tarde.',
+    nombre: 'Barranco bohemio, noche de circo',
+    resumen: 'Arte, ciencia y la magia del circo para cerrar el día en grande.',
     eventos: [
       {
         id: 'e-d4-1',
@@ -210,8 +206,7 @@ export const itinerario: Dia[] = [
         nombre: 'Circo de la Casa de Timoteo',
         horaInicio: '17:30',
         horaConfirmada: false,
-        descripcion:
-          'Función en la carpa de MegaPlaza (Independencia). Funciones a las 3:00, 5:30 y 8:15 pm. Sector elegido: "Casa de Timoteo".',
+        descripcion: 'Función en la carpa de MegaPlaza; sector elegido: Casa de Timoteo.',
         lugar: { nombre: 'MegaPlaza, Independencia', mapsUrl: 'https://maps.google.com/?q=MegaPlaza+Independencia+Lima' },
         imagen: HERO.d4,
         referencias: [{ titulo: 'Entradas en Teleticket', url: 'https://teleticket.com.pe/circodelacasadetimoteo' }],
@@ -227,8 +222,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd5',
     fecha: '2026-08-16',
-    nombre: 'Noche de Stand-up con Carlos Álvarez',
-    resumen: 'Caminata tranquila en el parque de día, y de noche el plato fuerte: Carlos Álvarez en "Yo fui candidato".',
+    nombre: 'Risas bajo las luces de Lima',
+    resumen: 'Tarde tranquila en el parque y una noche de carcajadas con Carlos Álvarez.',
     eventos: [
       {
         id: 'e-d5-1',
@@ -245,8 +240,7 @@ export const itinerario: Dia[] = [
         nombre: 'Carlos Álvarez — "Yo fui candidato"',
         horaInicio: '19:00',
         horaConfirmada: false,
-        descripcion:
-          'Evento principal del día. Reemplaza al Coro de Niños: ambos son a las 7:00pm el mismo día, así que no caben los dos.',
+        descripcion: 'El plato fuerte del día: stand-up en vivo con Carlos Álvarez.',
         lugar: { nombre: 'Teatro (ver detalle en Joinnus)' },
         imagen: HERO.d5,
         referencias: [{ titulo: 'Entradas en Joinnus', url: 'https://www.joinnus.com/events/theater/lima-carlos-alvarez-en-yo-fui-candidato-77858' }],
@@ -259,8 +253,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd6',
     fecha: '2026-08-17',
-    nombre: 'Templos Preincaicos y Tesoros de Oro',
-    resumen: 'Santuario sagrado en Pachacámac por la mañana y el Museo Oro del Perú en San Borja de regreso.',
+    nombre: 'Templos de sol y tesoros de oro',
+    resumen: 'Un santuario milenario y las joyas de oro que brillaron antes que nosotros.',
     eventos: [
       {
         id: 'e-d6-1',
@@ -280,8 +274,7 @@ export const itinerario: Dia[] = [
         nombre: 'Museo Oro del Perú y Armas del Mundo',
         horaInicio: '14:30',
         horaConfirmada: false,
-        descripcion:
-          'Pachacámac termina cerca del mediodía. San Borja está de paso en el regreso hacia Miraflores: colección de piezas de oro precolombino y armas históricas.',
+        descripcion: 'Colección de piezas de oro precolombino y armas históricas, de paso al regreso.',
         lugar: { nombre: 'Museo Oro del Perú, Monterrico', mapsUrl: 'https://maps.google.com/?q=Museo+Oro+del+Peru+Lima' },
         categoria: 'museo',
         estado: 'opcional',
@@ -296,17 +289,16 @@ export const itinerario: Dia[] = [
   {
     id: 'd7',
     fecha: '2026-08-18',
-    nombre: 'Excursión a la Ciudad Sagrada de Caral',
-    resumen: 'Día completo hacia la civilización más antigua de América, 5,000 años de historia.',
+    nombre: '5,000 años nos esperan en Caral',
+    resumen: 'Un viaje al norte, hasta la cuna de la civilización más antigua de América.',
     eventos: [
       {
         id: 'e-d7-1',
-        nombre: 'Tour full day a Caral (salida diaria, servicio compartido)',
+        nombre: 'Tour full day a Caral',
         horaInicio: '06:00',
         horaFin: '19:00',
         horaConfirmada: false,
-        descripcion:
-          'Operador de salida diaria (no el formulario fijo del 15 ago) para no chocar con el Circo de Timoteo. ~4h de ida, recorrido guiado por pirámides y plazas, almuerzo incluido, ~4h de vuelta. Sale de Lima Metropolitana hacia Barranca (~200 km al norte).',
+        descripcion: 'Recorrido guiado por pirámides y plazas, con almuerzo incluido; ~4h de ida y vuelta.',
         lugar: { nombre: 'Zona Arqueológica Caral, Supe, Barranca', mapsUrl: 'https://maps.google.com/?q=Ciudad+Sagrada+de+Caral' },
         imagen: HERO.d7,
         referencias: [{ titulo: 'Norte Chico Tours — Full Day Caral', url: 'https://www.nortechicotours.com/full_day_caral.php' }],
@@ -323,8 +315,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd8',
     fecha: '2026-08-19',
-    nombre: 'San Isidro entre Olivos y Pirámides',
-    resumen: 'Una pirámide preincaica en pleno distrito financiero, museo gratuito y un bosque centenario.',
+    nombre: 'San Isidro: pirámides entre rascacielos',
+    resumen: 'Una huaca escondida, historia gratis y un bosque de olivos centenarios.',
     eventos: [
       {
         id: 'e-d8-1',
@@ -332,7 +324,7 @@ export const itinerario: Dia[] = [
         horaInicio: '09:30',
         horaFin: '10:00',
         horaConfirmada: false,
-        descripcion: 'Pirámide preincaica en pleno San Isidro, visita corta de ~30 min, buen inicio de la mañana.',
+        descripcion: 'Pirámide preincaica en pleno San Isidro, visita corta de media hora.',
         lugar: { nombre: 'Av. Nicolás de Ribera 201, San Isidro', mapsUrl: 'https://maps.google.com/?q=Huaca+Huallamarca' },
         imagen: HERO.d8,
         categoria: 'arqueologia',
@@ -365,8 +357,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd9',
     fecha: '2026-08-20',
-    nombre: 'Humedales de los Pantanos de Villa',
-    resumen: 'Aves silvestres en un santuario natural dentro de la ciudad.',
+    nombre: 'Un respiro salvaje en la ciudad',
+    resumen: 'Aves silvestres y silencio verde, a minutos del ruido de Lima.',
     eventos: [
       {
         id: 'e-d9-1',
@@ -382,10 +374,10 @@ export const itinerario: Dia[] = [
       },
       {
         id: 'e-d9-2',
-        nombre: 'Almuerzo de regreso en Barranco o Miraflores',
+        nombre: 'Almuerzo de regreso',
         horaInicio: '13:30',
         horaConfirmada: false,
-        descripcion: 'Almuerzo de vuelta hacia Miraflores/Barranco (sin muelle de Chorrillos).',
+        descripcion: 'Almuerzo de vuelta camino a Miraflores o Barranco.',
         lugar: { nombre: 'Barranco o Miraflores' },
         categoria: 'gastronomia',
         estado: 'confirmado',
@@ -396,8 +388,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd10',
     fecha: '2026-08-21',
-    nombre: 'Callao Histórico y Submarino',
-    resumen: 'Una fortaleza colonial, un submarino de verdad y arte urbano.',
+    nombre: 'Callao: fuertes, submarinos y murales',
+    resumen: 'Historia militar, un submarino real y arte urbano frente al mar.',
     eventos: [
       {
         id: 'e-d10-1',
@@ -416,7 +408,7 @@ export const itinerario: Dia[] = [
         nombre: 'Museo Submarino Abtao',
         horaInicio: '12:00',
         horaConfirmada: false,
-        descripcion: 'Recorrido de ~40 min dentro de un submarino real de la Marina peruana, justo enfrente de Real Felipe.',
+        descripcion: 'Recorrido de 40 minutos dentro de un submarino real de la Marina.',
         lugar: { nombre: 'Jorge Chávez 120-A, Callao', mapsUrl: 'https://maps.google.com/?q=Museo+Submarino+Abtao' },
         categoria: 'museo',
         estado: 'confirmado',
@@ -440,16 +432,15 @@ export const itinerario: Dia[] = [
   {
     id: 'd11',
     fecha: '2026-08-22',
-    nombre: 'Planetario, Barranco y Cine IMAX',
-    resumen: 'Universo en el Morro Solar de mañana, arte fotográfico en Barranco y la única sala IMAX del Perú de noche.',
+    nombre: 'Estrellas, fotos y pantalla gigante',
+    resumen: 'Del universo en el Morro Solar al arte en Barranco y una noche de cine.',
     eventos: [
       {
         id: 'e-d11-1',
         nombre: 'Planetario de Lima',
         horaInicio: '11:30',
         horaConfirmada: false,
-        descripcion:
-          'Función fulldome 360° en el Morro Solar. El itinerario original suponía función el "cuarto sábado", pero la fuente más reciente indica funciones los domingos (2 al mes) — horario por confirmar antes del viaje.',
+        descripcion: 'Función fulldome 360° en el Morro Solar; horario por confirmar.',
         lugar: { nombre: 'Planetario de Lima, Morro Solar, Chorrillos', mapsUrl: 'https://maps.google.com/?q=Planetario+de+Lima+Morro+Solar' },
         imagen: HERO.d11,
         referencias: [{ titulo: 'Funciones — apa.com.pe', url: 'https://www.apa.com.pe/funciones.html' }],
@@ -462,8 +453,7 @@ export const itinerario: Dia[] = [
         nombre: 'MATE — Museo Mario Testino',
         horaInicio: '14:30',
         horaConfirmada: false,
-        descripcion:
-          'Llena el hueco de ~5h entre el Planetario y Larcomar. Museo de fotografía en una casona de Barranco, muy cerca del Morro Solar camino de regreso.',
+        descripcion: 'Museo de fotografía en una casona de Barranco, cerca del Morro Solar.',
         lugar: { nombre: 'Av. Pedro de Osma 409, Barranco', mapsUrl: 'https://maps.google.com/?q=MATE+Museo+Mario+Testino' },
         categoria: 'museo',
         estado: 'opcional',
@@ -471,7 +461,7 @@ export const itinerario: Dia[] = [
       },
       {
         id: 'e-d11-3',
-        nombre: 'Larcomar + Cinépolis IMAX (opcional)',
+        nombre: 'Larcomar y cine IMAX',
         horaInicio: '18:00',
         horaConfirmada: false,
         descripcion: 'Compras en Larcomar y, si quieren, la única sala IMAX del Perú.',
@@ -485,8 +475,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd12',
     fecha: '2026-08-23',
-    nombre: 'Museo Metropolitano y Fuentes de Luz',
-    resumen: 'Historia de Lima de día, luces y agua de noche.',
+    nombre: 'Historia de día, magia de noche',
+    resumen: 'La historia de Lima al mediodía y un show de luces y agua al caer el sol.',
     eventos: [
       {
         id: 'e-d12-1',
@@ -516,16 +506,15 @@ export const itinerario: Dia[] = [
   {
     id: 'd13',
     fecha: '2026-08-24',
-    nombre: 'Mercado, Chinatown y Alta Cocina Peruana',
-    resumen: 'Sabores populares al mediodía y una experiencia gastronómica de talla mundial de noche.',
+    nombre: 'De lo popular a la alta cocina',
+    resumen: 'Barrio Chino al mediodía y, de noche, uno de los mejores restaurantes del mundo.',
     eventos: [
       {
         id: 'e-d13-1',
         nombre: 'Mercado Central de Lima y Barrio Chino',
         horaInicio: '12:00',
         horaConfirmada: false,
-        descripcion:
-          'Recorrido corto por el Mercado Central y el Barrio Chino (Calle Capón): frutas, especias, chifas tradicionales — buen contraste popular antes de la cena de alta cocina de la noche. Sin compras de artesanías.',
+        descripcion: 'Frutas, especias y chifas tradicionales: contraste popular antes de la cena de gala.',
         lugar: { nombre: 'Mercado Central / Barrio Chino, Cercado de Lima', mapsUrl: 'https://maps.google.com/?q=Barrio+Chino+Lima' },
         categoria: 'gastronomia',
         estado: 'opcional',
@@ -557,7 +546,7 @@ export const itinerario: Dia[] = [
         nombre: 'Paseo nocturno por Barranco',
         horaInicio: '22:30',
         horaConfirmada: false,
-        descripcion: 'Puente de los Suspiros y calles bohemias — o mover aquí la peña criolla si se movió del día 14 ago.',
+        descripcion: 'Puente de los Suspiros y calles bohemias bajo la noche de Barranco.',
         lugar: { nombre: 'Barranco', mapsUrl: 'https://maps.google.com/?q=Puente+de+los+Suspiros+Barranco' },
         categoria: 'libre',
         estado: 'opcional',
@@ -567,8 +556,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd14',
     fecha: '2026-08-25',
-    nombre: 'Pirámide en Miraflores y Últimas Compras',
-    resumen: 'Huaca Pucllana y la última ronda de comida callejera.',
+    nombre: 'Última pirámide, últimas compras',
+    resumen: 'Una huaca en pleno Miraflores y la ronda final de antojos y regalos.',
     eventos: [
       {
         id: 'e-d14-1',
@@ -598,8 +587,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd15',
     fecha: '2026-08-26',
-    nombre: 'Hasta Pronto, Lima',
-    resumen: 'Última mañana de museo, tiempo libre y traslado al aeropuerto (vuelo sale a las 5:30pm).',
+    nombre: 'Hasta pronto, Lima',
+    resumen: 'Un último museo, tiempo libre y la despedida antes de volar a casa.',
     eventos: [
       {
         id: 'e-d15-1',
@@ -607,8 +596,7 @@ export const itinerario: Dia[] = [
         horaInicio: '10:00',
         horaFin: '11:30',
         horaConfirmada: false,
-        descripcion:
-          'Con el vuelo saliendo recién a las 5:30pm, hay mañana de sobra. Última dosis de historia y cultura peruana en el Parque de la Exposición, con tiempo de sobra para volver al hotel.',
+        descripcion: 'Última dosis de arte y cultura peruana, con tiempo de sobra antes del vuelo.',
         lugar: { nombre: 'Museo de Arte de Lima (MALI), Parque de la Exposición', mapsUrl: 'https://maps.google.com/?q=MALI+Museo+de+Arte+de+Lima' },
         imagen: HERO.d15,
         categoria: 'museo',
@@ -621,7 +609,7 @@ export const itinerario: Dia[] = [
         horaInicio: '12:00',
         horaFin: '14:30',
         horaConfirmada: false,
-        descripcion: 'Tiempo libre para maletas y almuerzo ligero antes de salir al aeropuerto — vuelo sale a las 5:30pm, salir del hotel ~2:30-3:00pm.',
+        descripcion: 'Maletas y almuerzo ligero antes de salir al aeropuerto a media tarde.',
         lugar: { nombre: 'Miraflores' },
         categoria: 'libre',
         estado: 'confirmado',

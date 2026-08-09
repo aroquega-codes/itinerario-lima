@@ -5,7 +5,7 @@ export const HERO: Record<string, string> = {
   d2: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Plaza_Mayor_de_Lima.jpg',
   d3: 'https://upload.wikimedia.org/wikipedia/commons/7/73/Fachada_Museo_Larco_en_baja.JPG',
   d4: 'https://cdn.teleticket.com.pe/especiales/circodelacasadetimoteo/images/fondo-hero-3.jpg',
-  d5: 'https://upload.wikimedia.org/wikipedia/commons/7/70/Lima_Peru%2C_Bosque_del_Olivar.jpg',
+  d5: 'https://cdn.joinnus.com/images/77858/rect/7M72zEVKj8fEzA0.webp',
   d6: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Pachacamac_-_overview.JPG',
   d7: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Mayor_Pyramid_and_circular_enclosure._Caral%2C_Peru.jpg',
   d8: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Huaca_huallamarca_2022.jpg',
