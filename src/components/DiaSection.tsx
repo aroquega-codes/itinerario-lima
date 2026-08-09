@@ -28,6 +28,7 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
     offset: ["start end", `start ${NAV_HEIGHT}px`],
   })
   const imageScale = useTransform(entranceProgress, [0, 0.7, 1], [1.05, 1.05, 1])
+  const titleOpacity = useTransform(entranceProgress, [0, 0.7, 1], [0, 0, 1])
 
   const principal = eventoPrincipal(dia.eventos)
   const fecha = fmtFecha.format(new Date(`${dia.fecha}T12:00:00`))
@@ -45,7 +46,7 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
       style={{ opacity }}
     >
       <div
-        className="relative flex items-end h-[70svh] md:h-auto md:min-h-svh p-6 md:p-10 overflow-hidden z-10"
+        className="relative flex items-end h-[80svh] md:h-auto md:min-h-svh md:p-10 overflow-hidden z-10"
         style={{ backgroundColor: colorDominante }}
       >
         <motion.div
@@ -58,7 +59,7 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
           }}
         />
 
-        <div className="relative">
+        <motion.div className="relative bg-black/40 p-6" style={{opacity: titleOpacity}}>
           <span className="inline-block text-white/60 text-sm font-medium tracking-wide first-letter:uppercase">
             {fecha}
           </span>
@@ -68,9 +69,9 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
             {dia.nombre}
           </h2>
           <div className="overflow-hidden">
-            {dia.resumen && <p className="mt-2 text-white/70 max-w-md">{dia.resumen}</p>}
+            {dia.resumen && <p className="mt-2 text-white/80 max-w-md">{dia.resumen}</p>}
           </div>
-        </div>
+        </motion.div>
       </div>
 
       <div className="p-5 md:p-8 flex flex-col gap-4 md:overflow-y-auto md:max-h-sv">
