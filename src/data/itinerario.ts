@@ -28,7 +28,7 @@ export const itinerario: Dia[] = [
     id: 'd1',
     fecha: '2026-08-12',
     nombre: 'Bienvenida en la Costa Verde',
-    resumen: 'Llegada, descanso y primer atardecer en Miraflores.',
+    resumen: 'Llegada por la tarde (vuelo sale al mediodía), descanso y primer atardecer en Miraflores.',
     eventos: [
       {
         id: 'e-d1-1',
@@ -37,10 +37,7 @@ export const itinerario: Dia[] = [
         horaConfirmada: false,
         descripcion:
           'Paseo por el Parque del Amor, el Parque María Reiche y la Costa Verde mientras cae el sol. Solo caminata, sin actividades acuáticas.',
-        lugar: {
-          nombre: 'Parque del Amor, Miraflores',
-          mapsUrl: 'https://maps.google.com/?q=Parque+del+Amor+Miraflores+Lima',
-        },
+        lugar: { nombre: 'Parque del Amor, Miraflores', mapsUrl: 'https://maps.google.com/?q=Parque+del+Amor+Miraflores+Lima' },
         imagen: HERO.d1,
         categoria: 'libre',
         estado: 'confirmado',
@@ -52,23 +49,19 @@ export const itinerario: Dia[] = [
         horaConfirmada: false,
         descripcion: 'Cena en El Bodegón o Panchita, cocina criolla en Miraflores.',
         lugar: { nombre: 'El Bodegón / Panchita, Miraflores' },
-        referencias: [
-          { titulo: 'Panchita - sitio oficial', url: 'https://panchita.com.pe/' },
-        ],
+        referencias: [{ titulo: 'Panchita - sitio oficial', url: 'https://panchita.com.pe/' }],
         categoria: 'gastronomia',
         estado: 'opcional',
         costos: [c('Cena de bienvenida (criolla)', 70, 'comida', { confirmado: false, notas: 'Estimado, restaurante de gama media en Miraflores' })],
       },
     ],
-    costosOperativos: [
-      c('Taxi aeropuerto → hotel', 45, 'transporte', { cantidad: 1, confirmado: false }),
-    ],
+    costosOperativos: [c('Taxi aeropuerto → hotel', 45, 'transporte', { cantidad: 1, confirmado: false })],
   },
   {
     id: 'd2',
     fecha: '2026-08-13',
     nombre: 'Centro Histórico y sabores de Lima',
-    resumen: 'Plaza Mayor, catacumbas de San Francisco y el museo de la comida peruana.',
+    resumen: 'Plaza Mayor, catacumbas de San Francisco, museo de la comida peruana y almuerzo — sin cruces de horario.',
     eventos: [
       {
         id: 'e-d2-1',
@@ -85,7 +78,8 @@ export const itinerario: Dia[] = [
       {
         id: 'e-d2-2',
         nombre: 'Convento de San Francisco y catacumbas',
-        horaInicio: '12:15',
+        horaInicio: '12:00',
+        horaFin: '13:00',
         horaConfirmada: false,
         descripcion: 'Visita guiada al convento y sus catacumbas coloniales.',
         lugar: { nombre: 'Convento de San Francisco', mapsUrl: 'https://maps.google.com/?q=Convento+de+San+Francisco+Lima' },
@@ -96,38 +90,36 @@ export const itinerario: Dia[] = [
       {
         id: 'e-d2-3',
         nombre: 'Casa de la Gastronomía Peruana',
-        horaInicio: '13:30',
+        horaInicio: '13:15',
         horaConfirmada: false,
         descripcion:
-          'Museo pequeño y rápido sobre la historia de la comida peruana, a una cuadra de la Plaza Mayor. Martes a domingo 9am-5pm.',
-        lugar: {
-          nombre: 'Jr. Conde de Superunda 170, Cercado de Lima',
-          mapsUrl: 'https://maps.google.com/?q=Casa+de+la+Gastronomia+Peruana+Lima',
-        },
+          'Museo pequeño y rápido sobre la historia de la comida peruana, a una cuadra de la Plaza Mayor. Se visita antes del almuerzo para abrir el apetito. Martes a domingo 9am-5pm.',
+        lugar: { nombre: 'Jr. Conde de Superunda 170, Cercado de Lima', mapsUrl: 'https://maps.google.com/?q=Casa+de+la+Gastronomia+Peruana+Lima' },
         categoria: 'museo',
         estado: 'confirmado',
         costos: [c('Entrada Casa de la Gastronomía', 3, 'entrada')],
       },
       {
         id: 'e-d2-4',
-        nombre: 'Parque de la Muralla',
-        horaInicio: '15:00',
-        horaConfirmada: false,
-        descripcion: 'Paseo junto a los restos de la muralla colonial de Lima, a orillas del río Rímac.',
-        lugar: { nombre: 'Parque de la Muralla', mapsUrl: 'https://maps.google.com/?q=Parque+de+la+Muralla+Lima' },
-        categoria: 'libre',
-        estado: 'confirmado',
-      },
-      {
-        id: 'e-d2-5',
         nombre: 'Almuerzo en Casa Tambo',
-        horaInicio: '13:00',
+        horaInicio: '14:15',
         horaConfirmada: false,
-        descripcion: 'Almuerzo criollo en Casa Tambo, cerca del centro histórico.',
+        descripcion:
+          'Almuerzo criollo en Casa Tambo, cerca del centro histórico. Movido de 13:00 a 14:15 para no cruzarse con el Convento de San Francisco.',
         lugar: { nombre: 'Casa Tambo' },
         categoria: 'gastronomia',
         estado: 'confirmado',
         costos: [c('Almuerzo Casa Tambo', 55, 'comida', { confirmado: false })],
+      },
+      {
+        id: 'e-d2-5',
+        nombre: 'Parque de la Muralla',
+        horaInicio: '15:30',
+        horaConfirmada: false,
+        descripcion: 'Paseo junto a los restos de la muralla colonial de Lima, a orillas del río Rímac. Cierre tranquilo de la tarde en el centro.',
+        lugar: { nombre: 'Parque de la Muralla', mapsUrl: 'https://maps.google.com/?q=Parque+de+la+Muralla+Lima' },
+        categoria: 'libre',
+        estado: 'confirmado',
       },
     ],
     costosOperativos: [c('Taxis del día', 35, 'transporte', { cantidad: 1, confirmado: false })],
@@ -143,27 +135,20 @@ export const itinerario: Dia[] = [
         nombre: 'Museo Nacional de Arqueología, Antropología e Historia (MNAAHP)',
         horaInicio: '09:30',
         horaConfirmada: false,
-        descripcion:
-          'El museo más antiguo y grande del país, con más de 100,000 piezas. Primero este, antes que el Larco.',
+        descripcion: 'El museo más antiguo y grande del país, con más de 100,000 piezas. Primero este, antes que el Larco.',
         lugar: { nombre: 'Plaza Bolívar, Pueblo Libre', mapsUrl: 'https://maps.google.com/?q=MNAAHP+Pueblo+Libre+Lima' },
         imagen: HERO.d3,
         referencias: [{ titulo: 'Sitio oficial MNAAHP', url: 'https://mnaahp.cultura.pe/' }],
         categoria: 'museo',
         estado: 'confirmado',
-        costos: [
-          c('Entrada MNAAHP', 8, 'entrada', {
-            confirmado: false,
-            notas: 'Precio no confirmado en la investigación — validar en mnaahp.cultura.pe o al llegar',
-          }),
-        ],
+        costos: [c('Entrada MNAAHP', 8, 'entrada', { confirmado: false, notas: 'Precio no confirmado en la investigación — validar en mnaahp.cultura.pe o al llegar' })],
       },
       {
         id: 'e-d3-2',
         nombre: 'Museo Larco',
         horaInicio: '12:30',
         horaConfirmada: false,
-        descripcion:
-          'A pocas cuadras del MNAAHP. Cierra con el atardecer en su famoso café-jardín, el Café del Museo Larco.',
+        descripcion: 'A pocas cuadras del MNAAHP. Cierra con el atardecer en su famoso café-jardín, el Café del Museo Larco.',
         lugar: { nombre: 'Museo Larco, Pueblo Libre', mapsUrl: 'https://maps.google.com/?q=Museo+Larco+Lima' },
         referencias: [{ titulo: 'Entradas Museo Larco', url: 'https://www.museolarco.org/tickets/' }],
         categoria: 'museo',
@@ -179,7 +164,7 @@ export const itinerario: Dia[] = [
         horaInicio: '21:00',
         horaConfirmada: false,
         descripcion:
-          'Jarana en vivo con cena incluida. Opciones: Don Porfirio (Jr. Manuel Segura 115), La Oficina (Jr. Enrique Barrón 441), Del Carajo (Ca. Catalino Miranda 158). Es un día largo (dos museos + peña de noche) — si prefieren aligerar, se puede mover a la noche del día 13 ago (después de la cena de alta cocina).',
+          'Jarana en vivo con cena incluida. Opciones: Don Porfirio (Jr. Manuel Segura 115), La Oficina (Jr. Enrique Barrón 441), Del Carajo (Ca. Catalino Miranda 158).',
         lugar: { nombre: 'Don Porfirio, Barranco', mapsUrl: 'https://maps.google.com/?q=Peña+Don+Porfirio+Barranco' },
         referencias: [{ titulo: 'Peña Don Porfirio (Instagram)', url: 'https://www.instagram.com/donporfirio.oficial/' }],
         categoria: 'espectaculo',
@@ -226,18 +211,13 @@ export const itinerario: Dia[] = [
         horaInicio: '17:30',
         horaConfirmada: false,
         descripcion:
-          'Función en la carpa de MegaPlaza (Independencia). Funciones a las 3:00, 5:30 y 8:15 pm. Sector elegido: "Casa de Timoteo" (categoría intermedia; alternativa: "Capitán Chicharrón" — por definir).',
+          'Función en la carpa de MegaPlaza (Independencia). Funciones a las 3:00, 5:30 y 8:15 pm. Sector elegido: "Casa de Timoteo".',
         lugar: { nombre: 'MegaPlaza, Independencia', mapsUrl: 'https://maps.google.com/?q=MegaPlaza+Independencia+Lima' },
         imagen: HERO.d4,
         referencias: [{ titulo: 'Entradas en Teleticket', url: 'https://teleticket.com.pe/circodelacasadetimoteo' }],
         categoria: 'espectaculo',
         estado: 'pendiente-reserva',
-        costos: [
-          c('Entrada sector "Casa de Timoteo" (fin de semana)', 35, 'entrada', {
-            confirmado: false,
-            notas: 'Rango general S/30 (mar-jue) a S/35 (vie-dom); precio exacto por sector pendiente de verificar en Teleticket',
-          }),
-        ],
+        costos: [c('Entrada sector "Casa de Timoteo" (fin de semana)', 35, 'entrada', { confirmado: false, notas: 'Rango general S/30 (mar-jue) a S/35 (vie-dom)' })],
       },
     ],
     costosOperativos: [
@@ -247,8 +227,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd5',
     fecha: '2026-08-16',
-    nombre: 'Domingo Tranquilo y Coro de Niños',
-    resumen: 'Caminata en el parque y una noche de voces infantiles en el Gran Teatro Nacional.',
+    nombre: 'Noche de Stand-up con Carlos Álvarez',
+    resumen: 'Caminata tranquila en el parque de día, y de noche el plato fuerte: Carlos Álvarez en "Yo fui candidato".',
     eventos: [
       {
         id: 'e-d5-1',
@@ -257,39 +237,36 @@ export const itinerario: Dia[] = [
         horaConfirmada: false,
         descripcion: 'Mañana/tarde tranquila de caminata, sin actividades acuáticas.',
         lugar: { nombre: 'Parque María Reiche, Miraflores', mapsUrl: 'https://maps.google.com/?q=Parque+Maria+Reiche+Lima' },
-        imagen: HERO.d5,
         categoria: 'naturaleza',
         estado: 'confirmado',
       },
       {
         id: 'e-d5-2',
-        nombre: 'Coro Nacional de Niños del Perú — "Cuando seas grande VOL. VII"',
+        nombre: 'Carlos Álvarez — "Yo fui candidato"',
         horaInicio: '19:00',
         horaConfirmada: false,
-        descripcion: 'Espectáculo confirmado para el 16 de agosto en el Gran Teatro Nacional.',
-        lugar: { nombre: 'Gran Teatro Nacional, San Borja', mapsUrl: 'https://maps.google.com/?q=Gran+Teatro+Nacional+Lima' },
-        referencias: [{ titulo: 'Gran Teatro Nacional — eventos', url: 'https://granteatronacional.pe/eventos' }],
+        descripcion:
+          'Evento principal del día. Reemplaza al Coro de Niños: ambos son a las 7:00pm el mismo día, así que no caben los dos.',
+        lugar: { nombre: 'Teatro (ver detalle en Joinnus)' },
+        imagen: HERO.d5,
+        referencias: [{ titulo: 'Entradas en Joinnus', url: 'https://www.joinnus.com/events/theater/lima-carlos-alvarez-en-yo-fui-candidato-77858' }],
         categoria: 'espectaculo',
         estado: 'pendiente-reserva',
-        costos: [
-          c('Entrada Coro de Niños', 50, 'entrada', {
-            confirmado: false,
-            notas: 'Precio no publicado aún para esta función — estimado según funciones anteriores del Gran Teatro Nacional',
-          }),
-        ],
+        costos: [c('Entrada "Yo fui candidato"', 60, 'entrada', { confirmado: false, notas: 'Verificar precio y ubicación exacta del teatro en Joinnus' })],
       },
     ],
   },
   {
     id: 'd6',
     fecha: '2026-08-17',
-    nombre: 'Templos Preincaicos de Pachacámac',
-    resumen: 'Un santuario sagrado a las afueras de Lima, entre preincas e incas.',
+    nombre: 'Templos Preincaicos y Tesoros de Oro',
+    resumen: 'Santuario sagrado en Pachacámac por la mañana y el Museo Oro del Perú en San Borja de regreso.',
     eventos: [
       {
         id: 'e-d6-1',
         nombre: 'Santuario Arqueológico de Pachacámac',
         horaInicio: '10:00',
+        horaFin: '13:00',
         horaConfirmada: false,
         descripcion: 'Complejo de templos preincaicos e incas, con museo de sitio.',
         lugar: { nombre: 'Santuario de Pachacámac', mapsUrl: 'https://maps.google.com/?q=Santuario+Arqueologico+de+Pachacamac' },
@@ -298,9 +275,21 @@ export const itinerario: Dia[] = [
         estado: 'confirmado',
         costos: [c('Entrada Pachacámac', 15, 'entrada', { confirmado: false })],
       },
+      {
+        id: 'e-d6-2',
+        nombre: 'Museo Oro del Perú y Armas del Mundo',
+        horaInicio: '14:30',
+        horaConfirmada: false,
+        descripcion:
+          'Pachacámac termina cerca del mediodía. San Borja está de paso en el regreso hacia Miraflores: colección de piezas de oro precolombino y armas históricas.',
+        lugar: { nombre: 'Museo Oro del Perú, Monterrico', mapsUrl: 'https://maps.google.com/?q=Museo+Oro+del+Peru+Lima' },
+        categoria: 'museo',
+        estado: 'opcional',
+        costos: [c('Entrada Museo Oro del Perú', 33, 'entrada', { confirmado: false, notas: 'Verificar precio vigente antes de ir' })],
+      },
     ],
     costosOperativos: [
-      c('Taxi ida y vuelta a Pachacámac', 90, 'transporte', { cantidad: 1, confirmado: false }),
+      c('Taxi ida y vuelta a Pachacámac (con parada en Museo Oro)', 90, 'transporte', { cantidad: 1, confirmado: false }),
       c('Almuerzo cerca de Pachacámac', 40, 'comida', { confirmado: false }),
     ],
   },
@@ -451,8 +440,8 @@ export const itinerario: Dia[] = [
   {
     id: 'd11',
     fecha: '2026-08-22',
-    nombre: 'Planetario y Cine IMAX',
-    resumen: 'Universo en el Morro Solar de mañana, compras y la única sala IMAX del Perú de noche.',
+    nombre: 'Planetario, Barranco y Cine IMAX',
+    resumen: 'Universo en el Morro Solar de mañana, arte fotográfico en Barranco y la única sala IMAX del Perú de noche.',
     eventos: [
       {
         id: 'e-d11-1',
@@ -470,6 +459,18 @@ export const itinerario: Dia[] = [
       },
       {
         id: 'e-d11-2',
+        nombre: 'MATE — Museo Mario Testino',
+        horaInicio: '14:30',
+        horaConfirmada: false,
+        descripcion:
+          'Llena el hueco de ~5h entre el Planetario y Larcomar. Museo de fotografía en una casona de Barranco, muy cerca del Morro Solar camino de regreso.',
+        lugar: { nombre: 'Av. Pedro de Osma 409, Barranco', mapsUrl: 'https://maps.google.com/?q=MATE+Museo+Mario+Testino' },
+        categoria: 'museo',
+        estado: 'opcional',
+        costos: [c('Entrada MATE', 30, 'entrada', { confirmado: false, notas: 'Verificar precio y horario vigente' })],
+      },
+      {
+        id: 'e-d11-3',
         nombre: 'Larcomar + Cinépolis IMAX (opcional)',
         horaInicio: '18:00',
         horaConfirmada: false,
@@ -515,11 +516,23 @@ export const itinerario: Dia[] = [
   {
     id: 'd13',
     fecha: '2026-08-24',
-    nombre: 'Alta Cocina Peruana',
-    resumen: 'Una experiencia gastronómica de talla mundial y una noche bohemia en Barranco.',
+    nombre: 'Mercado, Chinatown y Alta Cocina Peruana',
+    resumen: 'Sabores populares al mediodía y una experiencia gastronómica de talla mundial de noche.',
     eventos: [
       {
         id: 'e-d13-1',
+        nombre: 'Mercado Central de Lima y Barrio Chino',
+        horaInicio: '12:00',
+        horaConfirmada: false,
+        descripcion:
+          'Recorrido corto por el Mercado Central y el Barrio Chino (Calle Capón): frutas, especias, chifas tradicionales — buen contraste popular antes de la cena de alta cocina de la noche. Sin compras de artesanías.',
+        lugar: { nombre: 'Mercado Central / Barrio Chino, Cercado de Lima', mapsUrl: 'https://maps.google.com/?q=Barrio+Chino+Lima' },
+        categoria: 'gastronomia',
+        estado: 'opcional',
+        costos: [c('Snacks / degustación en el mercado', 20, 'comida', { confirmado: false })],
+      },
+      {
+        id: 'e-d13-2',
         nombre: 'Cena en Central o Maido',
         horaInicio: '20:00',
         horaConfirmada: false,
@@ -540,7 +553,7 @@ export const itinerario: Dia[] = [
         ],
       },
       {
-        id: 'e-d13-2',
+        id: 'e-d13-3',
         nombre: 'Paseo nocturno por Barranco',
         horaInicio: '22:30',
         horaConfirmada: false,
@@ -586,15 +599,30 @@ export const itinerario: Dia[] = [
     id: 'd15',
     fecha: '2026-08-26',
     nombre: 'Hasta Pronto, Lima',
-    resumen: 'Mañana libre y traslado al aeropuerto.',
+    resumen: 'Última mañana de museo, tiempo libre y traslado al aeropuerto (vuelo sale a las 5:30pm).',
     eventos: [
       {
         id: 'e-d15-1',
-        nombre: 'Mañana libre',
+        nombre: 'MALI — Museo de Arte de Lima',
+        horaInicio: '10:00',
+        horaFin: '11:30',
         horaConfirmada: false,
-        descripcion: 'Mañana libre según horario de vuelo.',
-        lugar: { nombre: 'Miraflores' },
+        descripcion:
+          'Con el vuelo saliendo recién a las 5:30pm, hay mañana de sobra. Última dosis de historia y cultura peruana en el Parque de la Exposición, con tiempo de sobra para volver al hotel.',
+        lugar: { nombre: 'Museo de Arte de Lima (MALI), Parque de la Exposición', mapsUrl: 'https://maps.google.com/?q=MALI+Museo+de+Arte+de+Lima' },
         imagen: HERO.d15,
+        categoria: 'museo',
+        estado: 'opcional',
+        costos: [c('Entrada MALI', 30, 'entrada', { confirmado: false, notas: 'Verificar precio vigente' })],
+      },
+      {
+        id: 'e-d15-2',
+        nombre: 'Tiempo libre y check-out',
+        horaInicio: '12:00',
+        horaFin: '14:30',
+        horaConfirmada: false,
+        descripcion: 'Tiempo libre para maletas y almuerzo ligero antes de salir al aeropuerto — vuelo sale a las 5:30pm, salir del hotel ~2:30-3:00pm.',
+        lugar: { nombre: 'Miraflores' },
         categoria: 'libre',
         estado: 'confirmado',
       },
