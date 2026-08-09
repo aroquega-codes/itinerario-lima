@@ -35,7 +35,7 @@ export function DiaModal({ dia, onClose }: { dia: Dia | null; onClose: () => voi
           onClick={onClose}
         >
           <motion.div
-            className="w-full md:max-w-lg max-h-[85svh] md:max-h-[80svh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-neutral-950 border border-white/10 shadow-2xl"
+            className="w-full md:max-w-lg h-[85svh] md:h-auto md:max-h-[80svh] overflow-y-auto rounded-t-2xl md:rounded-2xl bg-neutral-950 border border-white/10 shadow-2xl"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}

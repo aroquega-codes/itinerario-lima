@@ -36,8 +36,8 @@ export default function CalendarView() {
   return (
     <main className="pt-24 pb-16 px-4 md:px-8 max-w-3xl mx-auto">
       <h1 className="text-3xl font-bold mb-1">Agosto 2026</h1>
-      <p className="text-white/60 mb-8">
-        Viaje activo del 12 al 26 · el resto del mes aparece atenuado. Toca un día con actividad para ver el detalle.
+      <p className="text-sm text-white/60 mb-8">
+        Calendario del viaje de actividades desde el 12 hasta el 26 de Agosto.
       </p>
 
       <div className="grid grid-cols-7 gap-1.5 md:gap-2 mb-2 text-center text-[11px] md:text-xs font-semibold text-white/50 uppercase tracking-wide">
@@ -64,18 +64,16 @@ export default function CalendarView() {
                 type="button"
                 disabled={!tieneEvento}
                 onClick={() => dia && setDiaSeleccionado(dia)}
-                className={`aspect-square rounded-lg md:rounded-xl border flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                  tieneEvento
+                className={`aspect-square rounded-lg md:rounded-xl border flex flex-col items-center justify-center gap-0.5 transition-colors ${tieneEvento
                     ? 'border-white/10 bg-white/[0.06] active:bg-white/10 md:hover:bg-white/10 cursor-pointer'
                     : activo
                       ? 'border-white/5 bg-white/[0.02]'
                       : 'border-white/5 bg-white/[0.02] opacity-30'
-                } ${tieneEvento ? `border-b-2 ${categoriaBorde[principal!.categoria]}` : ''}`}
+                  } ${tieneEvento ? `border-b-2 ${categoriaBorde[principal!.categoria]}` : ''}`}
               >
                 <span
-                  className={`text-xs md:text-sm font-semibold leading-none ${
-                    activo ? 'text-white' : 'text-white/40'
-                  }`}
+                  className={`text-xs md:text-sm font-semibold leading-none ${activo ? 'text-white' : 'text-white/40'
+                    }`}
                 >
                   {numDia}
                 </span>
@@ -85,6 +83,9 @@ export default function CalendarView() {
           }),
         )}
       </div>
+      <p className='text-white/60 text-sm text-center'>
+        Selecciona la fecha para conocer más del detalle
+      </p>
 
       <DiaModal dia={diaSeleccionado} onClose={() => setDiaSeleccionado(null)} />
     </main>
