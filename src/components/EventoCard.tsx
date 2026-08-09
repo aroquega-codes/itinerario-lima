@@ -56,7 +56,7 @@ export function EventoCard({ evento, isLast = false }: { evento: Evento; isLast?
               href={evento.lugar.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-white underline underline-offset-2"
+              className="flex items-center gap-1.5 text-white/50 hover:text-white underline underline-offset-2"
             >
               <MapPin className="size-4 shrink-0" />
               <span>{evento.lugar.nombre}</span>

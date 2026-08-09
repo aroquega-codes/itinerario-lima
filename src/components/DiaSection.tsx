@@ -12,7 +12,7 @@ const fmtFecha = new Intl.DateTimeFormat('es-PE', {
   month: 'long',
 })
 
-export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
+export function DiaSection({ dia }: { dia: Dia; index: number }) {
   const ref = useRef(null)
 
   // departure
