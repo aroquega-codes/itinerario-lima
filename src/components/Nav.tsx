@@ -10,9 +10,6 @@ export function Nav() {
       style={{ height: NAV_HEIGHT }}
       className="fixed top-0 inset-x-0 z-50 flex items-center justify-center gap-2 px-4 bg-black/40 backdrop-blur-md border-b border-white/10"
     >
-      <span className="hidden sm:block text-sm font-semibold text-white/80 mr-4">
-        Lima · 12–26 ago
-      </span>
       <NavLink
         to="/"
         end
