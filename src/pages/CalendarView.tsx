@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { itinerario } from '../data/itinerario'
 import type { Dia } from '../data/types'
 import { categoriaBorde, categoriaColor, categoriaIcono, eventoPrincipal } from '../lib/categorias'
+import { PAGE_TOP_PADDING } from '../lib/layout'
 import { DiaModal } from '../components/DiaModal'
 
 const ANIO = 2026
@@ -34,7 +35,7 @@ export default function CalendarView() {
   const [diaSeleccionado, setDiaSeleccionado] = useState<Dia | null>(null)
 
   return (
-    <main className="pt-24 pb-16 px-4 md:px-8 max-w-3xl mx-auto">
+    <main style={{ paddingTop: PAGE_TOP_PADDING }} className="pb-16 px-4 md:px-8 max-w-3xl mx-auto">
       <h1 className="text-3xl font-bold mb-1">Agosto 2026</h1>
       <p className="text-sm text-white/60 mb-8">
         Calendario del viaje de actividades desde el 12 hasta el 26 de Agosto.

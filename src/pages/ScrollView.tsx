@@ -1,11 +1,12 @@
 import { itinerario } from '../data/itinerario'
 import { DiaSection } from '../components/DiaSection'
+import { NAV_HEIGHT } from '../lib/layout'
 import ReactLenis from 'lenis/react'
 
 export default function ScrollView() {
   return (
     <main>
-      <div className='h-14'/>
+      <div style={{ height: NAV_HEIGHT }} />
       <ReactLenis root options={{allowNestedScroll: true}}>
         {itinerario.map((dia, i) => (
           <DiaSection key={dia.id} dia={dia} index={i} />

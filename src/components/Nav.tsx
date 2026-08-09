@@ -1,11 +1,15 @@
 import { NavLink } from 'react-router-dom'
+import { NAV_HEIGHT } from '../lib/layout'
 
 const linkBase =
   'px-3 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap'
 
 export function Nav() {
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-center gap-2 px-4 py-3 bg-black/40 backdrop-blur-md border-b border-white/10">
+    <nav
+      style={{ height: NAV_HEIGHT }}
+      className="fixed top-0 inset-x-0 z-50 flex items-center justify-center gap-2 px-4 bg-black/40 backdrop-blur-md border-b border-white/10"
+    >
       <span className="hidden sm:block text-sm font-semibold text-white/80 mr-4">
         Lima · 12–26 ago
       </span>

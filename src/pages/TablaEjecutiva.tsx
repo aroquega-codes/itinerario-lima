@@ -1,6 +1,7 @@
 import { itinerario } from '../data/itinerario'
 import { costoTotal } from '../data/types'
 import { costosConOrigen, totalIncluido, totalPorCategoria, soles } from '../lib/aggregate'
+import { PAGE_TOP_PADDING } from '../lib/layout'
 import { useCosts } from '../state/CostsContext'
 
 const categoriaLabel: Record<string, string> = {
@@ -22,7 +23,7 @@ export default function TablaEjecutiva() {
   const sinConfirmar = filas.filter((f) => !f.costo.confirmado && (incluido[f.costo.id] ?? f.costo.incluido))
 
   return (
-    <main className="pt-24 pb-24 px-4 md:px-8 max-w-6xl mx-auto">
+    <main style={{ paddingTop: PAGE_TOP_PADDING }} className="pb-24 px-4 md:px-8 max-w-6xl mx-auto">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <h1 className="text-3xl font-bold">Tabla ejecutiva de costos</h1>

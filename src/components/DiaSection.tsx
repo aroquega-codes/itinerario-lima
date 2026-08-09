@@ -2,6 +2,7 @@ import type { Dia } from '../data/types'
 import { EventoCard } from './EventoCard'
 import { HERO_COLOR } from '../data/heroColors'
 import { eventoPrincipal } from '../lib/categorias'
+import { NAV_HEIGHT } from '../lib/layout'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 
@@ -12,8 +13,6 @@ const fmtFecha = new Intl.DateTimeFormat('es-PE', {
 })
 
 export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
-  const NAV_HEIGHT = 56 // h-14 = 3.5rem = 56px
-
   const ref = useRef(null)
 
   // departure
