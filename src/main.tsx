@@ -8,17 +8,20 @@ import CalendarView from './pages/CalendarView.tsx'
 import TablaEjecutiva from './pages/TablaEjecutiva.tsx'
 import { CostsProvider } from './state/CostsContext.tsx'
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    Component: App,
-    children: [
-      { index: true, Component: ScrollView },
-      { path: 'calendario', Component: CalendarView },
-      { path: 'costos', Component: TablaEjecutiva },
-    ],
-  },
-])
+const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      Component: App,
+      children: [
+        { index: true, Component: ScrollView },
+        { path: 'calendario', Component: CalendarView },
+        { path: 'costos', Component: TablaEjecutiva },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
