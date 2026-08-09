@@ -1,9 +1,5 @@
 import type { Dia } from '../data/types'
 import { EventoCard } from './EventoCard'
-import { totalPorDia } from '../lib/aggregate'
-import { soles } from '../lib/aggregate'
-import { useCosts } from '../state/CostsContext'
-import { costosDeDia } from '../data/types'
 import { HERO_COLOR } from '../data/heroColors'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
@@ -15,8 +11,6 @@ const fmtFecha = new Intl.DateTimeFormat('es-PE', {
 })
 
 export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
-  const { incluido } = useCosts()
-
   const NAV_HEIGHT = 56 // h-14 = 3.5rem = 56px
 
   const ref = useRef(null)
@@ -37,8 +31,6 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
 
   const eventoPrincipal = dia.eventos.find((e) => e.imagen) ?? dia.eventos[0]
   const fecha = fmtFecha.format(new Date(`${dia.fecha}T12:00:00`))
-  const total = totalPorDia(dia, incluido)
-  const tieneCostos = costosDeDia(dia).length > 0
   const colorDominante = HERO_COLOR[dia.id] ?? '#2a1e42'
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -67,8 +59,8 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
         />
 
         <div className="relative">
-          <span className="text-white/60 text-sm font-medium tracking-wide">
-            Día {index + 1} · {fecha} (Progreso {scrollYProgress.get()})
+          <span className="inline-block text-white/60 text-sm font-medium tracking-wide first-letter:uppercase">
+            {fecha}
           </span>
           <h2
             className="mt-1 text-3xl md:text-5xl font-bold text-white leading-tight"
@@ -77,19 +69,17 @@ export function DiaSection({ dia, index }: { dia: Dia; index: number }) {
           </h2>
           <div className="overflow-hidden">
             {dia.resumen && <p className="mt-2 text-white/70 max-w-md">{dia.resumen}</p>}
-            {tieneCostos && (
-              <p className="mt-4 text-sm text-white/50">
-                Estimado del día:{' '}
-                <span className="text-white/90 font-semibold">{soles(total)}</span>
-              </p>
-            )}
           </div>
         </div>
       </div>
 
       <div className="p-5 md:p-8 flex flex-col gap-4 md:overflow-y-auto md:max-h-sv">
-        {dia.eventos.map((evento) => (
-          <EventoCard key={evento.id} evento={evento} />
+        {dia.eventos.map((evento, index) => (
+          <EventoCard
+            key={evento.id}
+            evento={evento}
+            isLast={index === dia.eventos.length - 1}
+          />
         ))}
       </div>
     </motion.section>

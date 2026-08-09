@@ -1,16 +1,37 @@
+import type { LucideIcon } from 'lucide-react'
+import {
+  Landmark,
+  Drama,
+  UtensilsCrossed,
+  Trees,
+  Car,
+  Coffee,
+  ShoppingBag,
+  Pyramid,
+  MapPin,
+} from 'lucide-react'
 import type { Evento } from '../data/types'
-import { costoTotal } from '../data/types'
-import { soles } from '../lib/aggregate'
 
-const categoriaColor: Record<Evento['categoria'], string> = {
-  museo: 'bg-sky-500/20 text-sky-300',
-  espectaculo: 'bg-fuchsia-500/20 text-fuchsia-300',
-  gastronomia: 'bg-amber-500/20 text-amber-300',
-  naturaleza: 'bg-emerald-500/20 text-emerald-300',
-  traslado: 'bg-neutral-500/20 text-neutral-300',
-  libre: 'bg-indigo-500/20 text-indigo-300',
-  compras: 'bg-pink-500/20 text-pink-300',
-  arqueologia: 'bg-orange-500/20 text-orange-300',
+const categoriaIcono: Record<Evento['categoria'], LucideIcon> = {
+  museo: Landmark,
+  espectaculo: Drama,
+  gastronomia: UtensilsCrossed,
+  naturaleza: Trees,
+  traslado: Car,
+  libre: Coffee,
+  compras: ShoppingBag,
+  arqueologia: Pyramid,
+}
+
+const categoriaLabel: Record<Evento['categoria'], string> = {
+  museo: 'Museo',
+  espectaculo: 'Espectáculo',
+  gastronomia: 'Gastronomía',
+  naturaleza: 'Naturaleza',
+  traslado: 'Traslado',
+  libre: 'Libre',
+  compras: 'Compras',
+  arqueologia: 'Arqueología',
 }
 
 const estadoLabel: Record<Evento['estado'], string> = {
@@ -19,64 +40,84 @@ const estadoLabel: Record<Evento['estado'], string> = {
   'pendiente-reserva': 'Reservar antes',
 }
 
-export function EventoCard({ evento }: { evento: Evento }) {
-  const total = (evento.costos ?? []).reduce((sum, c) => sum + costoTotal(c), 0)
+export function EventoCard({ evento, isLast = false }: { evento: Evento; isLast?: boolean }) {
+  const CategoriaIcon = categoriaIcono[evento.categoria]
 
   return (
-    <article className="rounded-2xl p-4">
-      <div className="flex flex-wrap items-center gap-2 mb-1.5">
-        <span className={`text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full ${categoriaColor[evento.categoria]}`}>
-          {evento.categoria}
-        </span>
-        {evento.estado !== 'confirmado' && (
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/70">
+    <article className="rounded-2xl p-4 flex gap-4">
+      {evento.horaInicio && (
+        <div className="flex flex-col items-center w-16 shrink-0 pt-0.5 text-center">
+          <span className="text-base font-semibold text-amber-400 leading-tight whitespace-nowrap">
+            {evento.horaInicio}
+          </span>
+          {evento.horaFin && (
+            <span className="text-xs font-medium text-amber-400/70 leading-tight whitespace-nowrap">
+              {evento.horaFin}
+            </span>
+          )}
+          {!evento.horaConfirmada && (
+            <span className="text-[10px] text-white/40 mt-0.5">tentativo</span>
+          )}
+          {!isLast && <span className="flex-1 w-0.5 bg-amber-400/50 mt-2 -mb-4 rounded-full" />}
+        </div>
+      )}
+
+      <div className="min-w-0 flex-1">
+        {evento.estado !== 'confirmado' && evento.estado !== 'opcional' && (
+          <span className="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/70 mb-1.5">
             {estadoLabel[evento.estado]}
           </span>
         )}
-        {evento.horaInicio && (
-          <span className="text-[11px] text-white/50 ml-auto">
-            {evento.horaInicio}
-            {evento.horaFin ? `–${evento.horaFin}` : ''}
-            {!evento.horaConfirmada && ' (tentativo)'}
-          </span>
-        )}
-      </div>
 
-      <h3 className="text-lg font-semibold leading-snug">{evento.nombre}</h3>
-      <p className="mt-1 text-sm text-white/70 leading-relaxed">{evento.descripcion}</p>
+        <h3 className="text-lg font-semibold leading-snug">
+          {evento.nombre}
+          {evento.estado === 'opcional' && (
+            <span className="text-white/50 font-normal"> (Opcional)</span>
+          )}
+        </h3>
+        <p className="mt-1 text-sm text-white/70 leading-relaxed">{evento.descripcion}</p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
-        {evento.lugar?.mapsUrl && (
-          <a
-            href={evento.lugar.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sky-300 hover:text-sky-200 underline underline-offset-2"
-          >
-            📍 {evento.lugar.nombre}
-          </a>
-        )}
-        {!evento.lugar?.mapsUrl && evento.lugar?.nombre && (
-          <span className="text-white/50">📍 {evento.lugar.nombre}</span>
-        )}
-        {total > 0 && <span className="text-white/80 font-medium">{soles(total)}</span>}
-      </div>
+        <div className="mt-3 space-y-1.5 text-sm">
+          <div className="flex items-center gap-1.5 text-white/60">
+            <CategoriaIcon className="size-4 shrink-0" />
+            <span>{categoriaLabel[evento.categoria]}</span>
+          </div>
 
-      {evento.referencias && evento.referencias.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-          {evento.referencias.map((ref) => (
+          {evento.lugar?.mapsUrl && (
             <a
-              key={ref.url}
-              href={ref.url}
+              href={evento.lugar.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-white/50 hover:text-white underline underline-offset-2"
+              className="flex items-center gap-1.5 text-white underline underline-offset-2"
             >
-              {ref.titulo} ↗
+              <MapPin className="size-4 shrink-0" />
+              <span>{evento.lugar.nombre}</span>
             </a>
-          ))}
+          )}
+          {!evento.lugar?.mapsUrl && evento.lugar?.nombre && (
+            <div className="flex items-center gap-1.5 text-white/60">
+              <MapPin className="size-4 shrink-0" />
+              <span>{evento.lugar.nombre}</span>
+            </div>
+          )}
         </div>
-      )}
+
+        {evento.referencias && evento.referencias.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+            {evento.referencias.map((ref) => (
+              <a
+                key={ref.url}
+                href={ref.url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-white/50 hover:text-white underline underline-offset-2"
+              >
+                {ref.titulo} ↗
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
     </article>
   )
 }
